@@ -1,11 +1,13 @@
 package com.campus.optimizer.data;
 
+import com.campus.optimizer.db.DatabaseConnection;
 import com.campus.optimizer.db.LocationDAO;
 import com.campus.optimizer.db.RoadDAO;
 import com.campus.optimizer.db.ServiceRequestDAO;
 import com.campus.optimizer.db.ResourceDAO;
 
 import java.util.List;
+
 import com.campus.optimizer.model.Location;
 import com.campus.optimizer.model.Road;
 import com.campus.optimizer.model.ServiceRequest;
@@ -19,6 +21,7 @@ public class MockDataSource implements DataSource {
     private final ResourceDAO resourceDAO;
 
     public MockDataSource() {
+        DatabaseConnection.getInstance().initializeDatabase();
         locationDAO = new LocationDAO();
         roadDAO = new RoadDAO();
         serviceRequestDAO = new ServiceRequestDAO();
